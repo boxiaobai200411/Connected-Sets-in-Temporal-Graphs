@@ -18,4 +18,4 @@ Each `name_query/percent.txt` file contains one `left right` query per line. Run
 
 The full-graph static SCC file `name_SCCs.txt` is generated automatically when missing. Existing SCC files are reused, so remove the corresponding generated SCC file if you replace a graph with another graph under the same dataset ID.
 
-See the repository README for data preparation instructions. Format-specific Python converters are also provided in `tools/`.
+See the [repository README](../README.md) for data preparation instructions using `ProcessDataset`.

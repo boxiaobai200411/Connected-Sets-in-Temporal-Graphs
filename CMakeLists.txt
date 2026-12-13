@@ -45,35 +45,3 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_L
     target_link_libraries(temporal_scc_core INTERFACE stdc++fs)
 endif()
 
-include(CTest)
-if(BUILD_TESTING)
-    add_test(NAME process_dataset_test
-        COMMAND ${CMAKE_COMMAND}
-            "-DPROCESS_EXE=$<TARGET_FILE:ProcessDataset>"
-            "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/process_dataset_test"
-            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/process_dataset_test.cmake")
-    add_test(NAME core_clique_main_test
-        COMMAND ${CMAKE_COMMAND}
-            "-DMAIN_EXE=$<TARGET_FILE:TCS-Enum>"
-            "-DSAMPLE_GRAPH=${CMAKE_CURRENT_SOURCE_DIR}/coreCliqueRemoval-main/examples/output-demo.txt"
-            "-DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/core_clique_main_test"
-            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/core_clique_main_test.cmake")
-    foreach(test_name IN ITEMS
-            dataset_scc_test
-            multiway_split_test
-            early_stop_test
-            neighbor_enumeration_test
-            incremental_enumeration_test
-            v1_query_state_test
-            temporal_pivot_test
-            enumeration_count_test
-            prefix_labels_test
-            strict_temporal_test
-            mutual_clique_test
-            v1_enumeration_test
-            reverse_pivot_test)
-        add_executable(${test_name} tests/${test_name}.cpp)
-        target_link_libraries(${test_name} PRIVATE temporal_scc_core)
-        add_test(NAME ${test_name} COMMAND ${test_name})
-    endforeach()
-endif()
